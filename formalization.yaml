@@ -1,5 +1,6 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
 version: "v0.4"
+
 project:
   name: "Minimally Tough Graphs (MathOverflow 210811): Katona–Soltész–Varga Theorem and Disproof of Generalized Kriesell Conjecture"
   description: >-
@@ -8,42 +9,148 @@ project:
     (1) Katona–Soltész–Varga (2018, Theorem 1.7), proving that every minimally
     1-tough finite simple graph on n vertices has a vertex of degree at most
     n/3 + 1; rather than invoking the full Häggkvist–Nicoghossian Hamiltonicity
-    theorem in the k(e) = 1 case of Lemma 2.3, we formalize Ore's
+    theorem in Case 2 (k(e) = 1) of Lemma 2.3, we formalize Ore's
     Hamilton-connectedness theorem (1963) and glue Hamiltonian paths across the
     two components of (G - e) - {w} into a Hamiltonian cycle of G.
     (2) Disproof of the generalized Kriesell conjecture (Katona–Varga 2018;
     disproved by Zheng–Sun 2024 and Hasanvand 2025), via a conceptual proof
     that the 10-vertex, 4-regular 2-blowup of C_5 on ZMod 5 × Bool is minimally
     (4/3)-tough while every vertex has degree 4 ≠ 3 = ⌈2 * (4/3)⌉.
-authors:
-  - "TODO: replace with your name"
-license: "Apache-2.0"
-responsible_maintainers:
-  - "TODO: replace with your name"
+  authors:
+    - "Raidh Shaaz Waleed"
+  responsible_maintainers:
+    - "Raidh Shaaz Waleed"
+  license: "Apache-2.0"
+
+repository:
+  role: "substantive-development"
+
 sources:
   - title: "Properties of minimally t-tough graphs"
     authors:
       - "Gyula Y. Katona"
       - "Dániel Soltész"
       - "Kitti Varga"
-    year: 2018
-    url: "https://arxiv.org/abs/1604.02746"
+    id: "https://arxiv.org/abs/1604.02746"
+    type: "article"
+    location: "Theorem 1.7, Claim 2.1, Lemma 2.3, Lemma 2.5"
     relationship: "adapts"
+    note: >-
+      Follows the overall proof structure of Theorem 1.7, but simplifies Lemma 2.3
+      Case 1 to direct quadratic algebra and replaces the appeal to the
+      Häggkvist–Nicoghossian theorem in Case 2 (k(e) = 1) with a self-contained
+      proof of Ore's Hamilton-connectedness theorem (1963) applied to the two
+      components of (G - e) - {w}.
+    author_endorsement: "not-contacted"
   - title: "Disproof of a conjecture on minimally t-tough graphs"
     authors:
       - "Wei Zheng"
       - "Lei Sun"
-    year: 2024
+    id: "https://doi.org/10.1016/j.disc.2024.113982"
+    type: "article"
     relationship: "independently-proves"
+    note: >-
+      Proves the same negative statement (generalized_kriesell_conjecture_false)
+      using the 10-vertex 4-regular 2-blowup of C_5 (minimally 4/3-tough) rather
+      than Zheng–Sun's infinite family.
+    author_endorsement: "not-contacted"
   - title: "On the existence of minimally tough graphs having large minimum degrees"
     authors:
       - "Morteza Hasanvand"
-    year: 2025
-    url: "https://arxiv.org/abs/2505.08131"
+    id: "https://arxiv.org/abs/2505.08131"
+    type: "article"
     relationship: "background"
-  - title: "Small degree vertices in an epsilon-tough graph (MathOverflow 210811)"
-    url: "https://mathoverflow.net/questions/210811"
+    author_endorsement: "not-contacted"
+  - title: "Small degree vertices in an epsilon-tough graph"
+    authors:
+      - "Dániel Soltész"
+    id: "https://mathoverflow.net/questions/210811"
+    type: "web post"
     relationship: "background"
+    author_endorsement: "not-contacted"
   - title: "google-deepmind/formal-conjectures (FormalConjectures/Mathoverflow/210811.lean)"
-    url: "https://github.com/google-deepmind/formal-conjectures/blob/339eb89/FormalConjectures/Mathoverflow/210811.lean"
+    id: "https://github.com/google-deepmind/formal-conjectures/blob/339eb89/FormalConjectures/Mathoverflow/210811.lean"
+    type: "other"
+    location: "Mathoverflow210811.kriesell_conjecture.variants.katona_soltesz_varga, Mathoverflow210811.generalized_kriesell_conjecture_false"
     relationship: "formalizes"
+    note: "Exact definitions and theorem statements taken verbatim from commit 339eb89."
+    author_endorsement: "not-contacted"
+
+classification:
+  arxiv:
+    - "math.CO"
+  msc2020:
+    - "05C42"
+    - "05C40"
+    - "05C45"
+    - "05C07"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google Antigravity"
+      tool_setup: "Antigravity coding agent with Lean 4 (v4.33.1) / Mathlib (v4.33.1) and local Python counterexample search."
+      cost:
+        wall_time: "~1 hour"
+        hardware: "local laptop + API"
+      prompting_notes: >-
+        Directed by Raidh Shaaz Waleed to target the solved theorems in
+        FormalConjectures/Mathoverflow/210811.lean. The agent searched for small
+        counterexamples in Python (identifying Circ(10, {1, 4}) = C_5[2K_1]),
+        discovered the Ore Hamilton-connectedness bypass for Case 2 of KSV18
+        Lemma 2.3, wrote all Lean 4 proofs, and verified builds and axioms.
+  notes: >-
+    Human-directed, AI-authored formalization. All definitions and theorem
+    statements match FormalConjectures/Mathoverflow/210811.lean verbatim and
+    were mechanically typechecked by Lean 4.33.1.
+
+status:
+  scope: >-
+    Completely proves the two solved theorems in Mathoverflow/210811.lean
+    (Katona–Soltész–Varga Theorem 1.7 and the disproof of the generalized
+    Kriesell conjecture). The two open conjectures in that file
+    (mathoverflow_210811 and kriesell_conjecture) are not claimed or included.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "Mathoverflow210811.kriesell_conjecture.variants.katona_soltesz_varga"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+    - declaration: "Mathoverflow210811.generalized_kriesell_conjecture_false"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    No statement divergences: Challenge.lean and Solution.lean use the exact
+    definitions (numComponents, IsTough, HasToughness, IsMinimallyTough) and
+    theorem signatures from google-deepmind/formal-conjectures commit 339eb89.
+    In the proof of Katona–Soltész–Varga Theorem 1.7, Case 2 (k(e) = 1) of
+    Lemma 2.3 is proved via Ore's Hamilton-connectedness theorem rather than
+    Häggkvist–Nicoghossian's theorem.
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Raidh Shaaz Waleed"
+  notes: >-
+    Verified with `lake build` on Lean v4.33.1 / Mathlib v4.33.1 (zero warnings
+    on Solution and KriesellToughness), `#print axioms` confirming only
+    `[propext, Classical.choice, Quot.sound]`, and direct build verification
+    inside google-deepmind/formal-conjectures at commit 339eb89.

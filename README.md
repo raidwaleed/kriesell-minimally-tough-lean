@@ -29,7 +29,7 @@ The two genuinely open problems in `210811.lean` (`mathoverflow_210811` and `kri
 * `KriesellToughness/Defs.lean` — Definitions of `numComponents`, `IsTough`, `HasToughness`, `IsMinimallyTough`.
 * `KriesellToughness/GeneralizedKriesell.lean` — Proof of `generalized_kriesell_conjecture_false`.
 * `KriesellToughness/KatonaSolteszVarga.lean` — Proof of `kriesell_conjecture.variants.katona_soltesz_varga` (including Ore's Hamilton-connectedness theorem).
-* `formalization.yaml` — Palomar metadata (fill in `authors` and `responsible_maintainers` before submitting).
+* `formalization.yaml` — Palomar `v0.4` metadata (including author attribution and AI-assistance disclosure).
 * `comparator.json` — Configuration for `leanprover/comparator`.
 
 ## Building & Verifying
@@ -49,6 +49,5 @@ Both theorems depend only on the standard Lean axioms `[propext, Classical.choic
 
 ## Next Steps for Palomar + `formal-conjectures`
 
-1. Update `authors` and `responsible_maintainers` in `formalization.yaml` (and add any AI-assistance disclosure you prefer).
-2. Push this repository to a public GitHub repo and submit the commit hash at <https://submit.palomar-registry.org/>.
-3. Once registered, open a small PR on `google-deepmind/formal-conjectures` adding `@[formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=..."]` to the two solved theorems in `FormalConjectures/Mathoverflow/210811.lean`.
+1. Push this repository to a public GitHub repo and submit the commit hash at <https://submit.palomar-registry.org/>.
+2. Once registered, open a small PR on `google-deepmind/formal-conjectures` adding `@[formal_proof using lean4 at "https://palomar-registry.org/entry.html?id=..."]` to the two solved theorems in `FormalConjectures/Mathoverflow/210811.lean`.
