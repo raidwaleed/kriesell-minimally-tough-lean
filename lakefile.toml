@@ -1,0 +1,23 @@
+name = "kriesell_minimally_tough"
+version = "0.1.0"
+keywords = ["math", "combinatorics", "graph-theory", "toughness", "lean4"]
+defaultTargets = ["Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.33.1"
+
+[[lean_lib]]
+name = "Challenge"
+
+[[lean_lib]]
+name = "KriesellToughness"
+
+[[lean_lib]]
+name = "Solution"

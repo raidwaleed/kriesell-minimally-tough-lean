@@ -1,0 +1,49 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Minimally Tough Graphs (MathOverflow 210811): Katona–Soltész–Varga Theorem and Disproof of Generalized Kriesell Conjecture"
+  description: >-
+    Lean 4 formalizations of the two solved theorems from Google DeepMind's
+    FormalConjectures/Mathoverflow/210811.lean (commit 339eb89):
+    (1) Katona–Soltész–Varga (2018, Theorem 1.7), proving that every minimally
+    1-tough finite simple graph on n vertices has a vertex of degree at most
+    n/3 + 1; rather than invoking the full Häggkvist–Nicoghossian Hamiltonicity
+    theorem in the k(e) = 1 case of Lemma 2.3, we formalize Ore's
+    Hamilton-connectedness theorem (1963) and glue Hamiltonian paths across the
+    two components of (G - e) - {w} into a Hamiltonian cycle of G.
+    (2) Disproof of the generalized Kriesell conjecture (Katona–Varga 2018;
+    disproved by Zheng–Sun 2024 and Hasanvand 2025), via a conceptual proof
+    that the 10-vertex, 4-regular 2-blowup of C_5 on ZMod 5 × Bool is minimally
+    (4/3)-tough while every vertex has degree 4 ≠ 3 = ⌈2 * (4/3)⌉.
+authors:
+  - "TODO: replace with your name"
+license: "Apache-2.0"
+responsible_maintainers:
+  - "TODO: replace with your name"
+sources:
+  - title: "Properties of minimally t-tough graphs"
+    authors:
+      - "Gyula Y. Katona"
+      - "Dániel Soltész"
+      - "Kitti Varga"
+    year: 2018
+    url: "https://arxiv.org/abs/1604.02746"
+    relationship: "adapts"
+  - title: "Disproof of a conjecture on minimally t-tough graphs"
+    authors:
+      - "Wei Zheng"
+      - "Lei Sun"
+    year: 2024
+    relationship: "independently-proves"
+  - title: "On the existence of minimally tough graphs having large minimum degrees"
+    authors:
+      - "Morteza Hasanvand"
+    year: 2025
+    url: "https://arxiv.org/abs/2505.08131"
+    relationship: "background"
+  - title: "Small degree vertices in an epsilon-tough graph (MathOverflow 210811)"
+    url: "https://mathoverflow.net/questions/210811"
+    relationship: "background"
+  - title: "google-deepmind/formal-conjectures (FormalConjectures/Mathoverflow/210811.lean)"
+    url: "https://github.com/google-deepmind/formal-conjectures/blob/339eb89/FormalConjectures/Mathoverflow/210811.lean"
+    relationship: "formalizes"
