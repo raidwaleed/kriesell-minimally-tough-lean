@@ -42,6 +42,15 @@ sources:
       proof of Ore's Hamilton-connectedness theorem (1963) applied to the two
       components of (G - e) - {w}.
     author_endorsement: "not-contacted"
+  - title: "Minimal toughness in special graph classes"
+    authors:
+      - "Gyula Y. Katona"
+      - "Kitti Varga"
+    id: "https://arxiv.org/abs/1802.00055"
+    type: "article"
+    relationship: "background"
+    note: "Formulated the generalized Kriesell conjecture."
+    author_endorsement: "not-contacted"
   - title: "Disproof of a conjecture on minimally t-tough graphs"
     authors:
       - "Wei Zheng"
@@ -51,8 +60,10 @@ sources:
     relationship: "independently-proves"
     note: >-
       Proves the same negative statement (generalized_kriesell_conjecture_false)
-      using the 10-vertex 4-regular 2-blowup of C_5 (minimally 4/3-tough) rather
-      than Zheng–Sun's infinite family.
+      via a single explicit 10-vertex, 4-regular, minimally (4/3)-tough
+      counterexample (the 2-blowup of C_5 on ZMod 5 × Bool, matching the k = 2
+      toughness parameter t = 4/3) rather than formalizing Zheng–Sun's full
+      infinite family.
     author_endorsement: "not-contacted"
   - title: "On the existence of minimally tough graphs having large minimum degrees"
     authors:
@@ -68,13 +79,14 @@ sources:
     type: "web post"
     relationship: "background"
     author_endorsement: "not-contacted"
-  - title: "google-deepmind/formal-conjectures (FormalConjectures/Mathoverflow/210811.lean)"
-    id: "https://github.com/google-deepmind/formal-conjectures/blob/339eb89/FormalConjectures/Mathoverflow/210811.lean"
-    type: "other"
-    location: "Mathoverflow210811.kriesell_conjecture.variants.katona_soltesz_varga, Mathoverflow210811.generalized_kriesell_conjecture_false"
-    relationship: "formalizes"
-    note: "Exact definitions and theorem statements taken verbatim from commit 339eb89."
-    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "https://github.com/google-deepmind/formal-conjectures/blob/339eb89/FormalConjectures/Mathoverflow/210811.lean"
+    relationship: "builds-on"
+    note: >-
+      Exact definitions (numComponents, IsTough, HasToughness, IsMinimallyTough)
+      and the two solved theorem statements (kriesell_conjecture.variants.katona_soltesz_varga
+      and generalized_kriesell_conjecture_false) are taken verbatim from commit 339eb89.
 
 classification:
   arxiv:
@@ -99,12 +111,13 @@ automation:
         Directed by Raidh Shaaz Waleed to target the solved theorems in
         FormalConjectures/Mathoverflow/210811.lean. The agent searched for small
         counterexamples in Python (identifying Circ(10, {1, 4}) = C_5[2K_1]),
-        discovered the Ore Hamilton-connectedness bypass for Case 2 of KSV18
-        Lemma 2.3, wrote all Lean 4 proofs, and verified builds and axioms.
+        developed the Ore Hamilton-connectedness bypass for Case 2 of KSV18
+        Lemma 2.3, wrote all Lean 4 proofs, and ran build, axiom, Comparator,
+        and schema checks.
   notes: >-
     Human-directed, AI-authored formalization. All definitions and theorem
     statements match FormalConjectures/Mathoverflow/210811.lean verbatim and
-    were mechanically typechecked by Lean 4.33.1.
+    were mechanically verified with Lean 4.33.1 and leanprover/comparator.
 
 status:
   scope: >-
@@ -147,10 +160,11 @@ fidelity:
 
 review:
   status: "agent-reviewed"
-  reviewers:
-    - "Raidh Shaaz Waleed"
   notes: >-
-    Verified with `lake build` on Lean v4.33.1 / Mathlib v4.33.1 (zero warnings
-    on Solution and KriesellToughness), `#print axioms` confirming only
-    `[propext, Classical.choice, Quot.sound]`, and direct build verification
-    inside google-deepmind/formal-conjectures at commit 339eb89.
+    Mechanically verified on Lean v4.33.1 / Mathlib v4.33.1 (with Lean 4 `module`
+    enabled in all files): `lake build` passes with zero warnings on `Solution`
+    and `KriesellToughness`, `#print axioms` reports only `[propext,
+    Classical.choice, Quot.sound]` for both theorems, `leanprover/comparator`
+    accepts `comparator.json` via full kernel replay, and `check-jsonschema`
+    validates `formalization.yaml` against the v0.4 schema. No independent
+    human line-by-line review has been performed yet.

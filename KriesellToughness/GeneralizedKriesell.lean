@@ -1,8 +1,10 @@
-import KriesellToughness.Defs
-import Mathlib.Algebra.Order.Floor.Ring
+module
+
+public import KriesellToughness.Defs
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
 import Mathlib.Data.Fin.VecNotation
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
 import Mathlib.Data.ZMod.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Linarith
@@ -21,7 +23,7 @@ open SimpleGraph
 
 namespace Mathoverflow210811
 
-theorem generalized_kriesell_conjecture_false_proof :
+public theorem generalized_kriesell_conjecture_false_proof :
     ¬ ∀ t : ℝ, 0 < t → ∀ (V : Type) [Fintype V] (G : SimpleGraph V) [DecidableRel G.Adj],
       IsMinimallyTough G t → ∃ v, G.degree v = ⌈2 * t⌉₊ := by
   intro h

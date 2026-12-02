@@ -1,14 +1,25 @@
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Data.Real.Basic
-import Mathlib.Data.Set.Card
+module
+
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Data.Real.Basic
+public import Mathlib.Data.Set.Card
 
 /-!
 # Definitions for Minimally Tough Graphs
 
 Exact definitions matching `Challenge.lean` and `FormalConjectures/Mathoverflow/210811.lean`.
+
+*References:*
+- [KSV18] Katona, Gyula Y. and Soltész, Dániel and Varga, Kitti, *Properties of minimally
+  $t$-tough graphs*. Discrete Math. 341 (2018), 221–231.
+  [arXiv:1604.02746](https://arxiv.org/abs/1604.02746)
+- [KaVa18] Katona, Gyula Y. and Varga, Kitti, *Minimal toughness in special graph classes*.
+  [arXiv:1802.00055](https://arxiv.org/abs/1802.00055)
 -/
+
+@[expose] public section
 
 open SimpleGraph
 

@@ -1,9 +1,11 @@
-import Mathlib.Algebra.Order.Archimedean.Real.Basic
-import Mathlib.Algebra.Order.Floor.Ring
-import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
-import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
-import Mathlib.Combinatorics.SimpleGraph.Finite
-import Mathlib.Data.Set.Card
+module
+
+public import Mathlib.Algebra.Order.Archimedean.Real.Basic
+public import Mathlib.Algebra.Order.Floor.Ring
+public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
+public import Mathlib.Combinatorics.SimpleGraph.DeleteEdges
+public import Mathlib.Combinatorics.SimpleGraph.Finite
+public import Mathlib.Data.Set.Card
 
 /-!
 # Challenge: Minimally Tough Graphs (MathOverflow 210811)
@@ -16,7 +18,22 @@ commit `339eb89`):
    $n$ vertices has a vertex of degree at most $n / 3 + 1$.
 2. **Disproof of the generalized Kriesell conjecture [ZhSu24, Ha25]**: it is not true
    that every minimally $t$-tough graph ($t > 0$) has a vertex of degree $\lceil 2t \rceil$.
+
+*References:*
+- [mathoverflow/210811](https://mathoverflow.net/questions/210811)
+  asked by user [*Daniel Soltész*](https://mathoverflow.net/users/38267/daniel-solt%c3%a9sz)
+- [KSV18] Katona, Gyula Y. and Soltész, Dániel and Varga, Kitti, *Properties of minimally
+  $t$-tough graphs*. Discrete Math. 341 (2018), 221–231.
+  [arXiv:1604.02746](https://arxiv.org/abs/1604.02746)
+- [KaVa18] Katona, Gyula Y. and Varga, Kitti, *Minimal toughness in special graph classes*.
+  [arXiv:1802.00055](https://arxiv.org/abs/1802.00055)
+- [ZhSu24] Zheng, Wei and Sun, Lei, *Disproof of a conjecture on minimally $t$-tough graphs*.
+  Discrete Math. 347 (2024), 113982.
+- [Ha25] Hasanvand, Morteza, *On the existence of minimally tough graphs having large minimum
+  degrees*. [arXiv:2505.08131](https://arxiv.org/abs/2505.08131)
 -/
+
+@[expose] public section
 
 open SimpleGraph
 

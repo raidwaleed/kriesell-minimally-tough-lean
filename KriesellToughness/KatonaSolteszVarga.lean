@@ -1,4 +1,6 @@
-import KriesellToughness.Defs
+module
+
+public import KriesellToughness.Defs
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite
@@ -2003,7 +2005,7 @@ private lemma exists_edge_large_open_nhd {V : Type*} [Fintype V] [DecidableEq V]
 Katona, Soltész and Varga [KSV18, Theorem 1.7] proved that every minimally $1$-tough graph on
 $n$ vertices has a vertex of degree at most $\frac{n}{3} + 1$.
 -/
-theorem katona_soltesz_varga_proof (V : Type) [Fintype V]
+public theorem katona_soltesz_varga_proof (V : Type) [Fintype V]
     (G : SimpleGraph V) [DecidableRel G.Adj] (hG : IsMinimallyTough G 1) :
     ∃ v, (G.degree v : ℝ) ≤ (Fintype.card V : ℝ) / 3 + 1 := by
   classical
